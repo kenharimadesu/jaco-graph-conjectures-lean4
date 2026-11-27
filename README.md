@@ -3,6 +3,7 @@
 *Machine-checked formalization of Conjectures 2.5 and 2.6 from Johan Kok's 2025 paper.*
 
 [![Lean 4 Verification](https://github.com/kenharimadesu/jaco-graph-conjectures-lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/kenharimadesu/jaco-graph-conjectures-lean4/actions/workflows/lean.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24585610.svg)](https://doi.org/10.5281/zenodo.24585610)
 ![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)
 ![Dependencies](https://img.shields.io/badge/Dependencies-None-brightgreen)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -162,7 +163,12 @@ Full provenance details are documented in [docs/ai-disclosure.md](docs/ai-disclo
 
 ## Citation
 
-If you reference this formalization, please cite both the original conjecture paper by Johan Kok and this repository (see [`CITATION.cff`](CITATION.cff)):
+This formalization is archived on Zenodo:
+
+- **Concept DOI (all versions, resolves to latest):** [10.5281/zenodo.24585610](https://doi.org/10.5281/zenodo.24585610)
+- **Version DOI (`v1.0.1`):** [10.5281/zenodo.24585611](https://doi.org/10.5281/zenodo.24585611) ([Zenodo record](https://zenodo.org/records/24585611))
+
+If you reference this formalization, please cite both the original conjecture paper by Johan Kok and this archived repository (see [`CITATION.cff`](CITATION.cff)):
 
 ```bibtex
 @misc{kok2025jaco,
@@ -176,11 +182,13 @@ If you reference this formalization, please cite both the original conjecture pa
 }
 
 @software{jaco_graph_conjectures_lean4_2026,
-  author  = {kenharimadesu},
-  title   = {Formal Proofs of Linear Jaco Graph Conjectures in Lean 4},
-  year    = {2026},
-  version = {1.0.0},
-  url     = {https://github.com/kenharimadesu/jaco-graph-conjectures-lean4}
+  author    = {kenharimadesu},
+  title     = {Formal Proofs of Linear Jaco Graph Conjectures in Lean 4},
+  year      = {2026},
+  version   = {1.0.1},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24585611},
+  url       = {https://doi.org/10.5281/zenodo.24585610}
 }
 ```
 

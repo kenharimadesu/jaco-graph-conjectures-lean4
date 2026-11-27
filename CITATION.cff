@@ -9,6 +9,14 @@ url: "https://github.com/kenharimadesu/jaco-graph-conjectures-lean4"
 license: MIT
 version: "1.0.1"
 date-released: "2026-11-27"
+doi: 10.5281/zenodo.24585610
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24585610
+    description: "Zenodo Concept DOI (represents all versions and always resolves to the latest version)"
+  - type: doi
+    value: 10.5281/zenodo.24585611
+    description: "Zenodo Version DOI for v1.0.1"
 abstract: >-
   Self-contained, zero-dependency Lean 4 (v4.36.0) machine-checked formalization
   of Conjectures 2.5 (parts (a), (b), and (c)) and 2.6 from Johan Kok's 2025

@@ -3,6 +3,7 @@
 *Johan Kok（2025）の論文における Conjecture 2.5 および Conjecture 2.6 の Lean 4 機械検証済み形式証明*
 
 [![Lean 4 Verification](https://github.com/kenharimadesu/jaco-graph-conjectures-lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/kenharimadesu/jaco-graph-conjectures-lean4/actions/workflows/lean.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24585610.svg)](https://doi.org/10.5281/zenodo.24585610)
 ![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)
 ![Dependencies](https://img.shields.io/badge/Dependencies-None-brightgreen)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -80,6 +81,15 @@ lake build
 - [docs/verification-report.md](docs/verification-report.md) — 独立監査レポートと公理依存性結果
 - [docs/prior-work.md](docs/prior-work.md) — 先行研究調査と新規性評価
 - [docs/ai-disclosure.md](docs/ai-disclosure.md) — AI 利用の透明性と帰属記録
+
+---
+
+## 引用・DOI
+
+本リポジトリは Zenodo にアーカイブされており、以下の DOI が発行されています（詳細は [`CITATION.cff`](CITATION.cff) を参照してください）。
+
+- **Concept DOI（全バージョン共通・最新版に解決）:** [10.5281/zenodo.24585610](https://doi.org/10.5281/zenodo.24585610)
+- **Version DOI（`v1.0.1` 固定）:** [10.5281/zenodo.24585611](https://doi.org/10.5281/zenodo.24585611)（[Zenodo レコード](https://zenodo.org/records/24585611)）
 
 ---
 
