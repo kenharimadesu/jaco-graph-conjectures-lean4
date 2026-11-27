@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-11-27
+
+### Added
+- `.zenodo.json` metadata file for Zenodo archiving and DOI minting (Resource type: Software, License: MIT, structured arXiv citations, prior-work references, and explicit separation of AI proof generation and human research orchestration).
+
+### Changed
+- Updated `CITATION.cff` to `version: "1.0.1"`, aligned author syntax for strict CFF 1.2.0 and GitHub citation rendering, clarified AI-generation vs. human-orchestration roles in `abstract`, and added references to prior related proof reports (`arXiv:2611.01554`, `arXiv:2611.28060`, and Shivam Patel's MathDB proof).
+
 ## [1.0.0] - 2026-11-27
 
 ### Added

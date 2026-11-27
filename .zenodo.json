@@ -1,0 +1,49 @@
+{
+  "title": "Formal Proofs of Linear Jaco Graph Conjectures in Lean 4",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "kenharimadesu"
+    }
+  ],
+  "description": "<p>Self-contained, zero-dependency Lean 4 (<code>v4.36.0</code>) machine-checked formalization of <strong>Conjecture 2.5 (parts (a), (b), and (c))</strong> and <strong>Conjecture 2.6</strong> from Johan Kok's 2025 paper <em>\"Integer sequences with conjectured relation with certain graph parameters of the family of linear Jaco graphs\"</em> (arXiv:2507.16500), together with a self-contained proof of the maximum-degree formula Conjecture 2.2 (OEIS A319433) as an internal lemma.</p><p>Starting directly from the inductive graph definition of finite linear Jaco graphs J<sub>n</sub>(1) and the irrationality of &radic;5, the formalization establishes an exact interval description and master cardinality formula |X(n)| = &lfloor;s&phi;&sup2;&rfloor; - (n + 2) + 1 for the &Delta;-set X(n) (for all n &ge; 3, where s = (n + 2) - &lfloor;(n + 2)/&phi;&rfloor;), proves both the strict (n &ge; 3 &harr; t &ge; 3) and extended (n &ge; 2 &harr; t &ge; 2) boundary forms of Conjecture 2.5(b), and depends strictly on the standard Lean axioms <code>[propext, Classical.choice, Quot.sound]</code> with zero <code>sorry</code>, <code>admit</code>, or <code>native_decide</code>.</p><p><strong>AI Assistance and Role Separation:</strong> Research task orchestration, open-status verification requirements, publication audit direction, and release approval were performed by the human maintainer (<code>kenharimadesu</code>). Literature search, mathematical proof derivation, Lean 4 formalization code generation, and documentation authoring were performed with AI assistance using <strong>Gemini 4 Neon Extra High</strong> on <strong>Google Antigravity</strong> on 2026-11-27. All definitions, lemmas, and theorems were independently machine-checked by the Lean 4 kernel (<code>v4.36.0</code>).</p><p><strong>Prior Work and Scope:</strong> Related conjectures from arXiv:2507.16500 have been addressed in prior work, including Conjecture 2.2 by Shivam Patel (MathDB, August 2026) and Timoth&eacute;e Raso &amp; Johan Kok (arXiv:2611.01554, November 2026), Conjectures 2.3 and 2.4 by Raso &amp; Kok (arXiv:2611.28060, November 2026), and Conjecture 2.9 (refuted via J<sub>33</sub> in <code>the-omega-institute/trureturing</code> Issue #8569). This deposit makes no unverified priority claims and is presented as a reproducible, machine-checked formalization of Conjectures 2.5 and 2.6.</p>",
+  "keywords": [
+    "lean4",
+    "formal-verification",
+    "formal-proof",
+    "mathematics",
+    "graph-theory",
+    "combinatorics",
+    "beatty-sequences",
+    "jaco-graphs",
+    "automated-theorem-proving",
+    "ai-for-mathematics"
+  ],
+  "notes": "Verified with Lean 4 (leanprover/lean4:v4.36.0), zero external dependencies, standard axioms [propext, Classical.choice, Quot.sound] only. AI-assisted proof derivation and formalization via Gemini 4 Neon Extra High on Google Antigravity under human research orchestration (2026-11-27); see docs/ai-disclosure.md and docs/prior-work.md.",
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2507.16500",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2611.01554",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2611.28060",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "references": [
+    "Kok, J. (2025). Integer sequences with conjectured relation with certain graph parameters of the family of linear Jaco graphs. arXiv preprint arXiv:2507.16500.",
+    "Patel, S. (2026). Maximum-degree formula conjecture for finite linear Jaco graphs. MathDB (August 2026; cited in arXiv:2611.01554).",
+    "Raso, T., & Kok, J. (2026). Short Paper No. 1: Relation between integer sequence A319433 and the maximum degrees of finite linear Jaco graphs. arXiv preprint arXiv:2611.01554.",
+    "Raso, T., & Kok, J. (2026). Short Paper No. 2: Relations between integer sequences A003622 & A035336 and two criteria in respect of maximum degrees within the family of finite linear Jaco graphs. arXiv preprint arXiv:2611.28060.",
+    "the-omega-institute/trureturing (2026). Refutation of Conjecture 2.9 from arXiv:2507.16500 via J_33 (GitHub Issue #8569)."
+  ]
+}

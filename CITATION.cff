@@ -1,15 +1,24 @@
 cff-version: 1.2.0
 title: "Formal Proofs of Linear Jaco Graph Conjectures in Lean 4"
-message: "If you use or reference this formalization, please cite both this software repository and Johan Kok's 2025 paper."
+message: "If you use or reference this formalization, please cite both this software repository and Johan Kok's 2025 paper (arXiv:2507.16500)."
 type: software
 authors:
-  - alias: "kenharimadesu"
+  - name: "kenharimadesu"
 repository-code: "https://github.com/kenharimadesu/jaco-graph-conjectures-lean4"
 url: "https://github.com/kenharimadesu/jaco-graph-conjectures-lean4"
 license: MIT
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-11-27"
-abstract: "Self-contained, zero-dependency Lean 4 (v4.36.0) machine-checked formalization of Conjectures 2.5 (a, b, c) and 2.6 from Johan Kok's 2025 paper on finite linear Jaco graphs (arXiv:2507.16500)."
+abstract: >-
+  Self-contained, zero-dependency Lean 4 (v4.36.0) machine-checked formalization
+  of Conjectures 2.5 (parts (a), (b), and (c)) and 2.6 from Johan Kok's 2025
+  paper on finite linear Jaco graphs (arXiv:2507.16500), with Conjecture 2.2
+  (OEIS A319433) proved as a preliminary lemma. Research orchestration and
+  publication review were conducted by the human maintainer (kenharimadesu);
+  mathematical proof derivation and Lean 4 formalization code were generated
+  with AI assistance (Gemini 4 Neon Extra High on Google Antigravity,
+  2026-11-27) and independently verified by the Lean 4 kernel using only
+  standard axioms.
 keywords:
   - lean4
   - formal-verification
@@ -32,4 +41,30 @@ references:
     identifiers:
       - type: other
         value: "arXiv:2507.16500"
+        description: "arXiv preprint identifier"
+  - type: article
+    authors:
+      - given-names: "Timothée"
+        family-names: "Raso"
+      - given-names: "Johan"
+        family-names: "Kok"
+    title: "Short Paper No. 1: Relation between integer sequence A319433 and the maximum degrees of finite linear Jaco graphs"
+    year: 2026
+    url: "https://arxiv.org/abs/2611.01554"
+    identifiers:
+      - type: other
+        value: "arXiv:2611.01554"
+        description: "arXiv preprint identifier (credits Shivam Patel's independent MathDB proof of Conjecture 2.2)"
+  - type: article
+    authors:
+      - given-names: "Timothée"
+        family-names: "Raso"
+      - given-names: "Johan"
+        family-names: "Kok"
+    title: "Short Paper No. 2: Relations between integer sequences A003622 & A035336 and two criteria in respect of maximum degrees within the family of finite linear Jaco graphs"
+    year: 2026
+    url: "https://arxiv.org/abs/2611.28060"
+    identifiers:
+      - type: other
+        value: "arXiv:2611.28060"
         description: "arXiv preprint identifier"
