@@ -1,0 +1,6 @@
+name = "jaco-conjectures"
+version = "0.1.0"
+defaultTargets = ["JacoConjectures"]
+
+[[lean_lib]]
+name = "JacoConjectures"

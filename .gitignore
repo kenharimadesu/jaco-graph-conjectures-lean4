@@ -1,0 +1,22 @@
+# Lean 4 / Lake build artifacts and caches
+/.lake/
+/build/
+*.olean
+*.ilean
+*.trace
+*.hash
+*.c
+*.o
+*.setup.json
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Temporary audit/CI logs
+*.log

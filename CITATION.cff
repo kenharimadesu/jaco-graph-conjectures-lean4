@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+title: "Formal Proofs of Linear Jaco Graph Conjectures in Lean 4"
+message: "If you use or reference this formalization, please cite both this software repository and Johan Kok's 2025 paper."
+type: software
+authors:
+  - alias: "kenharimadesu"
+repository-code: "https://github.com/kenharimadesu/jaco-graph-conjectures-lean4"
+url: "https://github.com/kenharimadesu/jaco-graph-conjectures-lean4"
+license: MIT
+version: "1.0.0"
+date-released: "2026-11-27"
+abstract: "Self-contained, zero-dependency Lean 4 (v4.36.0) machine-checked formalization of Conjectures 2.5 (a, b, c) and 2.6 from Johan Kok's 2025 paper on finite linear Jaco graphs (arXiv:2507.16500)."
+keywords:
+  - lean4
+  - formal-verification
+  - formal-proof
+  - mathematics
+  - graph-theory
+  - combinatorics
+  - beatty-sequences
+  - jaco-graphs
+  - automated-theorem-proving
+  - ai-for-mathematics
+references:
+  - type: article
+    authors:
+      - given-names: "Johan"
+        family-names: "Kok"
+    title: "Integer sequences with conjectured relation with certain graph parameters of the family of linear Jaco graphs"
+    year: 2025
+    url: "https://arxiv.org/abs/2507.16500"
+    identifiers:
+      - type: other
+        value: "arXiv:2507.16500"
+        description: "arXiv preprint identifier"

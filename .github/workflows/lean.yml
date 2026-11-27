@@ -1,0 +1,111 @@
+name: Lean 4 Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Build and Audit Lean 4 Proofs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4 toolchain
+        run: |
+          TOOLCHAIN=$(tr -d '[:space:]' < lean-toolchain)
+          echo "Using toolchain: ${TOOLCHAIN}"
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "${TOOLCHAIN}"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Verify Lean version
+        run: |
+          lean --version
+          lake --version
+
+      - name: Forbidden construct scan
+        run: |
+          if grep -nE '\b(sorry|admit|axiom|unsafe|native_decide|implemented_by|extern|partial)\b' JacoConjectures.lean; then
+            echo "ERROR: Forbidden construct found in JacoConjectures.lean"
+            exit 1
+          fi
+          echo "PASS: No forbidden constructs found."
+
+      - name: Clean build with Lake
+        run: |
+          lake clean
+          lake build 2>&1 | tee build.log
+
+      - name: Independent axiom audit of all main theorems
+        run: |
+          cat << 'EOF' > audit_axioms.lean
+          import JacoConjectures
+
+          #print axioms JacoConjectures.jaco_reach_eq
+          #print axioms JacoConjectures.jaco_maxDeg_eq
+          #print axioms JacoConjectures.deltaSet_eq_range'
+          #print axioms JacoConjectures.deltaSet_card_master
+          #print axioms JacoConjectures.deltaSet_card_range
+          #print axioms JacoConjectures.conjecture_2_5_a
+          #print axioms JacoConjectures.conjecture_2_5_b
+          #print axioms JacoConjectures.conjecture_2_5_b_ge2
+          #print axioms JacoConjectures.conjecture_2_5_c
+          #print axioms JacoConjectures.conjecture_2_5_c_alt
+          #print axioms JacoConjectures.conjecture_2_6
+          EOF
+
+          lake env lean audit_axioms.lean 2>&1 | tee axioms.log
+
+          python3 - << 'PY'
+          import re, sys
+
+          expected = [
+              "JacoConjectures.jaco_reach_eq",
+              "JacoConjectures.jaco_maxDeg_eq",
+              "JacoConjectures.deltaSet_eq_range'",
+              "JacoConjectures.deltaSet_card_master",
+              "JacoConjectures.deltaSet_card_range",
+              "JacoConjectures.conjecture_2_5_a",
+              "JacoConjectures.conjecture_2_5_b",
+              "JacoConjectures.conjecture_2_5_b_ge2",
+              "JacoConjectures.conjecture_2_5_c",
+              "JacoConjectures.conjecture_2_5_c_alt",
+              "JacoConjectures.conjecture_2_6",
+          ]
+          allowed_axioms = {"propext", "Classical.choice", "Quot.sound"}
+
+          text = open("axioms.log", encoding="utf-8").read()
+          seen = {}
+          for line in text.splitlines():
+              m = re.match(r"^'(.+)' depends on axioms: \[([^\]]*)\]\s*$", line.strip())
+              if m:
+                  thm = m.group(1)
+                  axs = {a.strip() for a in m.group(2).split(",") if a.strip()}
+                  seen[thm] = axs
+              m_none = re.match(r"^'(.+)' does not depend on any axioms\s*$", line.strip())
+              if m_none:
+                  seen[m_none.group(1)] = set()
+
+          errors = []
+          for thm in expected:
+              if thm not in seen:
+                  errors.append(f"Missing axiom report for {thm}")
+              else:
+                  bad = seen[thm] - allowed_axioms
+                  if bad:
+                      errors.append(f"Disallowed axioms for {thm}: {sorted(bad)}")
+
+          if errors:
+              for e in errors:
+                  print("AUDIT ERROR:", e)
+              sys.exit(1)
+
+          print(f"PASS: All {len(expected)} main theorems depend only on standard axioms {sorted(allowed_axioms)}.")
+          PY
+
+          rm -f audit_axioms.lean axioms.log build.log
